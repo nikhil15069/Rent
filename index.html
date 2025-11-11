@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Find Home – Rent Smarter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🏠</div>
+      <div class="wordmark">Find Home</div>
+    </div>
+    <nav class="nav">
+      <a href="#gallery" id="navHomes" class="navlink">Homes</a>
+      <a href="#about" id="navAim" class="navlink">Our Aim</a>
+      <button id="navSignup" class="btn small ghost">Sign up</button>
+      <button id="navLogin" class="btn small primary">Login</button>
+    </nav>
+  </header>
+
+  <main class="viewport" id="viewport">
+    <!-- Landing Page -->
+    <section id="landing" class="landing">
+      <div class="hero">
+        <h1 class="hero-title">Find Home</h1>
+        <p class="hero-tag">Rent smarter. Live better.</p>
+        <p class="hero-aim" id="about">
+          Our aim is simple: connect trust worthy owners with happy renters using
+          clear details, honest pricing, and powerful filters — so you spend less time searching and more time living.
+        </p>
+        <div class="hero-actions">
+          <button id="ctaSignup" class="btn primary">Create account</button>
+          <button id="ctaLogin" class="btn ghost">I already have an account</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="tag">Explore Homes</div>
+        <div id="gallery" class="gallery">
+          <!-- using picsum so it loads fine from file:// -->
+          <a class="gitem" href="images/apartment.jpg" target="_blank" rel="noopener">
+            <img alt="Modern apartment exterior" loading="lazy" src="images/apartment.jpg" />
+          </a>
+          <a class="gitem" href="images/big houses.jpg" target="_blank" rel="noopener">
+            <img alt="Cozy kitchen" loading="lazy" src="images/big houses.jpg" />
+          </a>
+          <a class="gitem" href="images/luxury houses.jpg" target="_blank" rel="noopener">
+            <img alt="Independent house" loading="lazy" src="images/luxury houses.jpg" />
+          </a>
+          <a class="gitem" href="images/apartment.jpg" target="_blank" rel="noopener">
+            <img alt="Evening home exterior" loading="lazy" src="images/apartment.jpg" />
+          </a>
+          <a class="gitem" href="images/tent house.jpg" target="_blank" rel="noopener">
+            <img alt="Apartment building" loading="lazy" src="images/tent house.jpg" />
+          </a>
+          <a class="gitem" href="images/green house.jpg" target="_blank" rel="noopener">
+            <img alt="Minimal white villa" loading="lazy" src="images/house.jpg" />
+          </a>
+          <a class="gitem" href="images/normal.jpg" target="_blank" rel="noopener">
+            <img alt="Contemporary staircase interior" loading="lazy" src="images/green house.jpg" />
+          </a>
+          <a class="gitem" href="images/hut.jpg" target="_blank" rel="noopener">
+            <img alt="Sunlit urban apartment" loading="lazy" src="images/hut.jpg" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auth / Dashboards container -->
+    <section class="panel" id="auth-card" style="display:none">
+      <div class="panel-head">
+        <h2 id="title">Welcome back</h2>
+        <p class="muted" id="subtitle">Login with your email and password.</p>
+      </div>
+
+      <!-- SIGNUP (stacked fields) -->
+      <form id="signupForm" class="form" style="display:none" novalidate>
+        <div class="grid g1">
+          <div class="field">
+            <label for="su_name">Full name</label>
+            <input id="su_name" type="text" placeholder="e.g., Nikhil Yepuri" required />
+          </div>
+          <div class="field">
+            <label for="su_email">Email</label>
+            <input id="su_email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="su_role">I am a</label>
+            <select id="su_role" required>
+              <option value="renter">Renter</option>
+              <option value="owner">Owner</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="su_password">Password</label>
+            <input id="su_password" type="password" placeholder="At least 8 characters" minlength="8" required />
+          </div>
+          <div class="field">
+            <label for="su_confirm">Confirm password</label>
+            <input id="su_confirm" type="password" placeholder="Repeat password" minlength="8" required />
+          </div>
+        </div>
+        <div class="hint">Use 8+ characters with letters & numbers.</div>
+        <div id="su_err" class="notice danger" style="display:none"></div>
+        <div id="su_ok" class="notice success" style="display:none"></div>
+        <button class="btn primary" type="submit">Create account</button>
+      </form>
+
+      <!-- LOGIN (stacked fields) -->
+      <form id="loginForm" class="form" novalidate>
+        <div class="grid g1">
+          <div class="field">
+            <label for="li_email">Email</label>
+            <input id="li_email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="li_password">Password</label>
+            <input id="li_password" type="password" placeholder="Your password" required />
+          </div>
+        </div>
+        <div id="li_err" class="notice danger" style="display:none"></div>
+        <div id="li_ok" class="notice success" style="display:none"></div>
+        <button class="btn primary" type="submit">Login</button>
+      </form>
+
+      <div class="switch">
+        <span id="switchText" class="muted">No account?</span>
+        <button id="toSignup" class="btn link" type="button">Sign up</button>
+        <span class="dot">•</span>
+        <button id="toLogin" class="btn link" type="button">Login</button>
+      </div>
+
+      
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Find Home
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
